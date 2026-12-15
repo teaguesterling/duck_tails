@@ -1,8 +1,12 @@
 site_name: Duck Tails
 site_description: Git-aware data analysis for DuckDB
-site_url: https://duck-tails.readthedocs.io/
+site_url: !ENV [READTHEDOCS_CANONICAL_URL, "https://duck-tails.readthedocs.io/en/latest/"]
 repo_url: https://github.com/teaguesterling/duck_tails
 repo_name: teaguesterling/duck_tails
+
+# Working notes under docs/ that are not part of the site.
+exclude_docs: |
+  superpowers/
 
 theme:
   name: material
@@ -35,6 +39,18 @@ theme:
 plugins:
   - search
   - awesome-pages
+  # llms.txt and a Markdown twin of each page, for agents.
+  - llmstxt:
+      full_output: llms-full.txt
+      sections:
+        Docs:
+          - index.md
+          - getting-started/*.md
+          - guide/*.md
+          - reference/*.md
+          - examples/*.md
+          - recipes/*.md
+          - development/*.md
 
 markdown_extensions:
   - pymdownx.highlight:
@@ -76,6 +92,13 @@ nav:
     - Repository Analytics: examples/analytics.md
     - Historical Data Analysis: examples/historical.md
     - Advanced Queries: examples/advanced.md
+  - Recipes:
+    - Overview: recipes/index.md
+    - Files changed since a tag: recipes/files-changed-since-tag.md
+    - Diff a file between revisions: recipes/diff-file-between-revisions.md
+    - Read data at an old commit: recipes/read-data-file-at-old-commit.md
+    - Tracked files by type: recipes/list-tracked-files-by-type.md
+    - Release notes between tags: recipes/release-notes-between-tags.md
   - Development:
     - Contributing: development/contributing.md
     - Architecture: development/architecture.md
